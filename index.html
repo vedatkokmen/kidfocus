@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KidFocus | Remote parents focus windows</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-50">
+    <div class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-6">
+      <div class="mx-auto max-w-5xl space-y-10">
+        <header class="space-y-3 text-center">
+          <p class="text-sm uppercase tracking-[0.5em] text-slate-400">Remote parent helper</p>
+          <h1 class="text-4xl font-bold text-white">KidFocus</h1>
+          <p class="text-lg text-slate-300">Map every focus window & coverage slot before you open your next call.</p>
+        </header>
+
+        <section class="rounded-2xl bg-slate-900/80 p-6 shadow-xl shadow-slate-900/60">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-semibold">Plan a window</h2>
+              <span id="clock" class="text-sm text-slate-400"></span>
+            </div>
+            <form id="window-form" class="grid gap-3 md:grid-cols-2">
+              <label class="text-sm text-slate-300">
+                Start
+                <input name="start" type="datetime-local" required class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+              </label>
+              <label class="text-sm text-slate-300">
+                End
+                <input name="end" type="datetime-local" required class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+              </label>
+              <label class="text-sm text-slate-300">
+                Window type
+                <select name="type" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none">
+                  <option value="focus">Focus window (meetings allowed)</option>
+                  <option value="coverage">Coverage (backup or care time)</option>
+                </select>
+              </label>
+              <label class="text-sm text-slate-300">
+                Who covers
+                <input name="who" type="text" placeholder="Partner, nanny, aunt" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+              </label>
+              <label class="md:col-span-2 text-sm text-slate-300">
+                Notes & context
+                <textarea name="note" rows="2" placeholder="Why this window matters" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"></textarea>
+              </label>
+            </form>
+            <button id="submit-btn" class="inline-flex items-center justify-center rounded-full bg-sky-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-sky-400">
+              Save window
+            </button>
+          </div>
+        </section>
+
+        <section class="grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl bg-slate-900/80 p-6 shadow-xl shadow-slate-900/60">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-semibold">Timetable</h2>
+              <span id="window-count" class="text-sm text-slate-400"></span>
+            </div>
+            <div id="window-list" class="mt-4 space-y-3"></div>
+            <p id="empty-state" class="mt-4 text-center text-sm text-slate-500">No windows yet. Add one to outline your upcoming focus/coverage time.</p>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900/80 p-6 shadow-xl shadow-slate-900/60">
+            <h2 class="text-xl font-semibold">Shareable summary</h2>
+            <p class="text-sm text-slate-400">Copy this to Slack, email, or your caregiver to show what windows you can rely on.</p>
+            <textarea id="share-text" readonly class="mt-3 h-32 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white"></textarea>
+            <div class="mt-4 flex justify-between gap-3">
+              <button id="copy-summary" class="flex-1 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-400">Copy summary</button>
+              <button id="clear-btn" class="flex-1 rounded-full border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-slate-500">Clear all</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
